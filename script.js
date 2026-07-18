@@ -234,8 +234,6 @@ _Dikirim dari Website Setor Gmail_
   }
 }
 
-// HAPUS fungsi kirimKeTelegram() yang lama
-// HAPUS fungsi kirimKeSemua() yang lama
 // ==============================================
 // UTILITY
 // ==============================================
@@ -268,20 +266,17 @@ tambahGmail();
 function showSuccessBubble() {
   const bubble = document.getElementById('successBubble');
   bubble.classList.add('show');
-  // Buat confetti
   createConfetti();
 }
 
 function closeSuccessBubble() {
   const bubble = document.getElementById('successBubble');
   bubble.classList.remove('show');
-  // Hapus confetti
   const container = document.querySelector('.confetti-container');
   if (container) container.remove();
 }
 
 function createConfetti() {
-  // Hapus confetti lama
   const oldContainer = document.querySelector('.confetti-container');
   if (oldContainer) oldContainer.remove();
   
@@ -304,8 +299,7 @@ function createConfetti() {
     container.appendChild(confetti);
   }
   
-  // Hapus confetti setelah 4 detik
   setTimeout(() => {
     if (container.parentNode) container.remove();
   }, 4000);
-    }
+}
