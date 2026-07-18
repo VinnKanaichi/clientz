@@ -1,9 +1,10 @@
 // ==============================================
-// ✅ KONFIGURASI TELEGRAM BOT
+// ✅ KONFIGURASI SUDAH PINDAH KE API (api/send.js)
 // ==============================================
-const BOT_TOKEN = '8397469499:AAF7fa1DMFyp1a4U9mH9h8-yQR16Vy2cqtw';
-const CHAT_ID_1 = '6228200442';
-const CHAT_ID_2 = '5362074341';
+// HAPUS bagian ini:
+// const BOT_TOKEN = '...';
+// const CHAT_ID_1 = '...';
+// const CHAT_ID_2 = '...';
 
 // ==============================================
 // PARTIKEL
@@ -205,7 +206,8 @@ _Dikirim dari Website Setor Gmail_
     const sukses = await kirimKeTelegram(pesan);
 
     if (sukses) {
-      tampilPesan("✅ Data terkirim ke admin! 🎀");
+      // Tampilkan success bubble
+      showSuccessBubble();
       setTimeout(resetForm, 2000);
     } else {
       tampilPesan("⚠️ Gagal mengirim! Coba lagi", true);
@@ -223,27 +225,21 @@ _Dikirim dari Website Setor Gmail_
   }
 }
 
+// ==============================================
+// KIRIM KE TELEGRAM (VERSI VERCEL)
+// ==============================================
 async function kirimKeTelegram(pesan) {
   try {
-    const chatIds = [CHAT_ID_1, CHAT_ID_2];
-    const hasil = await Promise.all(chatIds.map(async (chatId) => {
-      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: pesan,
-          parse_mode: 'Markdown'
-        })
-      });
-      const data = await response.json();
-      return data.ok === true;
-    }));
-
-    return hasil.some(h => h === true);
+    const response = await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ pesan: pesan })
+    });
+    
+    const data = await response.json();
+    return data.success === true;
   } catch (err) {
     console.error(err);
     return false;
@@ -322,4 +318,4 @@ function createConfetti() {
   setTimeout(() => {
     if (container.parentNode) container.remove();
   }, 4000);
-}
+    }
