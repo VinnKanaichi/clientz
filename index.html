@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Setor Gmail - zoechy gamestore</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="loader">
+  <div class="l-logo-wrapper">
+    <div class="l-logo-border">
+      <div class="l-logo">
+        <img src="assets/logo-akira2.gif" alt="Loading" class="l-logo-gif"/>
+      </div>
+    </div>
+  </div>
+  <div class="l-text-wrap">
+    <p class="l-title">Memuat Sistem</p>
+    <p class="l-sub">Tunggu sebentar ya... 🎀</p>
+  </div>
+  <div class="l-dots">
+    <div class="l-dot"></div><div class="l-dot"></div><div class="l-dot"></div>
+  </div>
+</div>
+<!-- BUBBLE NOTIFIKASI BERHASIL -->
+<div class="success-bubble" id="successBubble">
+  <div class="success-content">
+    <div class="success-icon">
+      <img src="assets/success.gif" alt="Berhasil" class="success-gif"/>
+    </div>
+    <h3>✅ BERHASIL TERKIRIM!</h3>
+    <p>Data Gmail Anda telah berhasil dikirim ke admin.</p>
+    <button class="success-close" onclick="closeSuccessBubble()">Tutup</button>
+  </div>
+</div>
+<div id="app">
+  <div class="hdr">
+    <!-- LOGO DENGAN BORDER LINGKARAN -->
+    <div class="hdr-ico-wrapper">
+      <div class="hdr-ico-border">
+        <div class="hdr-ico">
+          <img src="assets/logo-akira.gif" alt="Logo Akira" class="logo-gif"/>
+        </div>
+      </div>
+    </div>
+    <h1>setor gmail zoechy gamestore</h1>
+    <p>Kirim data Gmail Anda dengan aman dan mudah</p>
+  </div>
+
+  <div class="card">
+    <div class="c-head">
+      <div class="c-ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0 3c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+      </div>
+      <span class="c-lbl">Data Pengirim</span>
+    </div>
+    <div class="fld">
+      <label>NAMA LENGKAP</label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap"/>
+    </div>
+    <div class="fld">
+      <label>NOMOR AKTIF</label>
+      <input type="tel" id="nomor" placeholder="Contoh: 081234567890"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="c-head">
+      <div class="c-ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M11 17h2v-1h1c.55 0 1-.45 1-1v-3c0-.55-.45-1-1-1h-3v-1h4v-2h-4V7h-2v1H8c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1h3v1H7v2h4v1zm1 5c-5.52 0-10-4.48-10-10S6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z"/>
+        </svg>
+      </div>
+      <span class="c-lbl">Data Pembayaran</span>
+    </div>
+    <div class="fld">
+      <label>NOMOR PAYMENT</label>
+      <input type="tel" id="noPayment" placeholder="Nomor Dana/OVO/GoPay"/>
+    </div>
+    <div class="fld">
+      <label>NAMA PAYMENT</label>
+      <input type="text" id="namaPayment" placeholder="Nama terdaftar di akun"/>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="c-head">
+      <div class="c-ico">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </div>
+      <span class="c-lbl">Daftar Gmail</span>
+    </div>
+    <div id="glist"></div>
+    <button class="btn-add" id="btnadd" onclick="tambahGmail()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+      Tambah Gmail
+    </button>
+    <p class="gcnt" id="gcnt">1 dari maksimal 10 Gmail</p>
+  </div>
+
+  <button class="btn-sub" id="bsub" onclick="kirimData()">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+    </svg>
+    Kirim Data
+  </button>
+
+  <div class="copyright">
+    <p>© 2025 <strong>setor gmail zoechy gamestore</strong><br>
+    Created by <strong>@Vinn / Putra</strong> • All Rights Reserved<br>
+    Made with VSCODE & By Furina Team</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
