@@ -203,15 +203,24 @@ _Dikirim dari Website Setor Gmail_
 `;
 
   try {
-    const sukses = await kirimKeTelegram(pesan);
+    // LANGSUNG KIRIM KE API
+    const response = await fetch('/api/telegram', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ pesan: pesan })
+    });
 
-    if (sukses) {
-      // Tampilkan success bubble
+    const data = await response.json();
+
+    if (data.success) {
       showSuccessBubble();
       setTimeout(resetForm, 2000);
     } else {
       tampilPesan("⚠️ Gagal mengirim! Coba lagi", true);
     }
+
   } catch (err) {
     console.error(err);
     tampilPesan("❌ Gagal mengirim! Coba lagi nanti", true);
@@ -225,27 +234,8 @@ _Dikirim dari Website Setor Gmail_
   }
 }
 
-// ==============================================
-// KIRIM KE TELEGRAM (VERSI VERCEL)
-// ==============================================
-async function kirimKeTelegram(pesan) {
-  try {
-    const response = await fetch('/api/send', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ pesan: pesan })
-    });
-    
-    const data = await response.json();
-    return data.success === true;
-  } catch (err) {
-    console.error(err);
-    return false;
-  }
-}
-
+// HAPUS fungsi kirimKeTelegram() yang lama
+// HAPUS fungsi kirimKeSemua() yang lama
 // ==============================================
 // UTILITY
 // ==============================================
